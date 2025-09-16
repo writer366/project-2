@@ -1,0 +1,35 @@
+package map;
+
+import java.util.Objects;
+
+public class Coordinate{
+    private int row;
+    private int column;
+    public static final int COORDINATE_NOT_FOUND = -1;
+
+    public Coordinate(int row, int column) {
+        this.row = row;
+        this.column = column;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Coordinate that = (Coordinate) o;
+        return row == that.row && column == that.column;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(row, column);
+    }
+
+}
